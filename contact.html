@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominic Peck - Contact</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #292929;
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: url('Pictures/Home Page Image 2.jpg');
+            background-size: 125% auto;
+            background-repeat: no-repeat;
+            background-position: center top;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            transition: height 0.3s;
+        }
+
+        header.shrink {
+            height: 70px;
+        }
+
+        header h1 {
+            margin: 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        header h1:hover {
+            transform: scale(1.1);
+        }
+
+        nav {
+            background-color: #444;
+            padding: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav li {
+            margin-right: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a90000;
+            transform: scale(1.1);
+        }
+
+        .section {
+            padding: 20px;
+            position: relative;
+            flex-grow: 1;
+        }
+
+        /* Contact Form Styles */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .contact-form {
+            width: 60%;
+            max-width: 600px;
+            margin: auto;
+            background-color: #444;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            background-color: #555;
+            color: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-submit {
+            background-color: #a90000;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-submit:hover {
+            background-color: #fff;
+            color: #a90000;
+            box-shadow: 0 0 10px rgba(169, 0, 0, 0.8);
+        }
+
+        /* Additional contact details */
+        .contact-details {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .contact-details p {
+            margin: 5px 0;
+        }
+
+        footer {
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Dominic Peck</h1>
+        <p>Web Developer | Creative Thinker</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Contact Form Section -->
+        <section class="section contact-container">
+            <div class="contact-form">
+                <h2>Contact Me</h2>
+                <form onsubmit="submitForm(); return false;">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+                <div id="confirmation" style="display: none;"></div>
+            </div>
+
+            <!-- Additional Contact Details -->
+            <div class="contact-details">
+                <p>Email: dpeckwebtest@gmail.com</p>
+                <p>Phone: +27 (082) 374 2524</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Dominic Peck. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function submitForm() {
+            // Dummy confirmation
+            var confirmationDiv = document.getElementById('confirmation');
+            confirmationDiv.innerHTML = 'Message sent successfully!';
+            confirmationDiv.style.display = 'block';
+
+            // Get form values
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var message = document.getElementById('message').value;
+
+            // Save values in cookies
+            document.cookie = 'name=' + encodeURIComponent(name);
+            document.cookie = 'email=' + encodeURIComponent(email);
+            document.cookie = 'message=' + encodeURIComponent(message);
+        }
+
+        // Function to get cookie value by name
+        function getCookie(name) {
+            var value = "; " + document.cookie;
+            var parts = value.split("; " + name + "=");
+            if (parts.length === 2) return parts.pop().split(";").shift();
+        }
+
+        // Populate form fields from cookies (on page load)
+        document.addEventListener('DOMContentLoaded', function () {
+            var name = getCookie('name');
+            var email = getCookie('email');
+            var message = getCookie('message');
+
+            if (name) document.getElementById('name').value = decodeURIComponent(name);
+            if (email) document.getElementById('email').value = decodeURIComponent(email);
+            if (message) document.getElementById('message').value = decodeURIComponent(message);
+        });
+    </script>
+
+</body>

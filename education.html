@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominic Peck - Education</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('Pictures/Home Page Image.png');
+            background-size: 125% auto;
+            background-repeat: no-repeat;
+            background-position: center top;
+            color: #fff;
+            margin: 0;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            transition: height 0.3s;
+        }
+
+        header.shrink {
+            height: 70px;
+        }
+
+        header h1 {
+            margin: 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        header h1:hover {
+            transform: scale(1.1);
+        }
+
+        nav {
+            background-color: #444;
+            padding: 10px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav li {
+            margin-right: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a90000;
+            transform: scale(1.1);
+        }
+
+        .section {
+            padding: 10px;
+            position: relative;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            transition: bottom 0.3s;
+        }
+
+        .box.active + footer {
+            bottom: auto;
+            position: relative;
+            margin-top: auto;
+        }
+
+        main {
+            flex: 1;
+            position: relative;
+            padding: 20px;
+            margin-top: 10px;
+            padding-bottom: 60px;
+            z-index: 1;
+        }
+
+        .intro-container {
+            text-align: center;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .education-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        h2,
+        p {
+            margin: 20px 0;
+        }
+
+        header h1 {
+            cursor: pointer;
+        }
+
+        .box {
+            border: 2px solid #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 0;
+            width: 90%;
+            text-align: center;
+            transition: height 0.3s;
+            position: relative;
+            padding-top: 50px;
+        }
+
+        .box.active {
+            height: 100%;
+        }
+
+        .school-list {
+            list-style: none;
+            padding: 30px;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .school-list.active {
+            max-height: 1000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .school-buttons button {
+            background-color: #a90000;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+
+        .school-buttons button:hover {
+            background-color: #fff;
+            color: #a90000;
+            box-shadow: 0 0 10px rgba(169, 0, 0, 0.8);
+        }
+
+        .arrow-btn {
+            background-color: #a90000;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .school-list:not(.active) {
+            display: none;
+        }
+
+        .school-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .school-list-item {
+            margin-bottom: 30px;
+            padding: 30px;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out, visibility 0s linear 0.5s;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .school-list-item img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 5px;
+            border-radius: 50%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 2;
+            margin: 0 auto;
+        }
+
+        .school-list-item img:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .school-list.active .school-list-item {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0s;
+        }
+
+        .school-link {
+            color: #a90000;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 5px;
+            margin-top: 10px;
+        }
+
+        .find-on-map-btn {
+            background-color: #a90000;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Dominic Peck</h1>
+        <p>Web Developer | Creative Thinker</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="section intro-container">
+            <h2>Education</h2>
+            <p>The academic journey that I have embarked upon, even through trials and tribulations has built the very foundation of my pursuit for knowledge and sets of skills.
+                On this page you shall be able to delve upon the institutions that I have attended as a portrait of my educational journey and background.
+                Although I do not possess any proper working experience, I have hope to build upon it. </p>
+        </section>
+
+        <div class="section education-container">
+            <!-- Education Box -->
+            <div class="box education-box" id="educationBox">
+                <h3>Academic Achievements</h3>
+
+                <!-- School List -->
+                <div class="school-list" id="schoolList">
+
+                    <!-- School 1 -->
+                    <div class="school-list-item">
+                        <strong>Primary School</strong>
+                        <p>The beginning of my schooling career has been spent at Spineview Primary School, this was the foundation of my passion to learn. I completed my Primary education in the year 2016.</p>
+                        <div class="school-content">
+                            <img src="Pictures/Spineview Primary Badge.jpg" alt="Badge 1">
+                            <br>
+                            <br>
+                            <a href="https://spineview.wixsite.com/spineviewprimary" class="school-link" target="_blank">Visit Website</a>
+                            <br>
+                            <br>
+                        </div>
+                        <div class="school-buttons">
+                            <button onclick="showSchool(0)">Primary School</button>
+                            <button onclick="showSchool(1)">Secondary School</button>
+                            <button onclick="showSchool(2)">Tertiary School</button>
+                        </div>
+                    </div>
+
+                    <!-- School 2 -->
+                    <div class="school-list-item">
+                        <strong>Secondary School</strong>
+                        <p>The second chapter of my schooling career was based at Rocklands Secondary School. Here I developed my passion for other various subjects from Biology to Computer Application Technology. I completed my secondary education in the year 2021.</p>
+                        <div class="school-content">
+                            <img src="Pictures/Rocklands Secondary Badge.jpg" alt="Badge 2">
+                            <br>
+                            <br>
+                            <a href="https://www.facebook.com/RocklandsHigh/" class="school-link" target="_blank">Visit Website</a>
+                            <br>
+                            <br>
+                        </div>
+                        <div class="school-buttons">
+                            <button onclick="showSchool(0)">Primary School</button>
+                            <button onclick="showSchool(1)">Secondary School</button>
+                            <button onclick="showSchool(2)">Tertiary School</button>
+                        </div>
+                    </div>
+
+                    <!-- School 3 (Tertiary School) -->
+                    <div class="school-list-item">
+                        <strong>Tertiary School</strong>
+                        <p>The third chapter of my academic journey of knowledge and discovery has led me to CTU Training Solutions. I plan to complete my year and study further in pursuit of a degree in Computer Science and Software Development. I am currently completing my First Year.</p>
+                        <div class="school-content">
+                            <img src="Pictures/CTU Tertiary Badge.png" alt="Badge 3">
+                            <br>
+                            <br>
+                            <a href="https://ctutraining.ac.za" class="school-link" target="_blank">Visit Website</a>
+                            <br>
+                            <br>
+                        </div>
+                        <div class="school-buttons">
+                            <button onclick="showSchool(0)">Primary School</button>
+                            <button onclick="showSchool(1)">Secondary School</button>
+                            <button onclick="showSchool(2)">Tertiary School</button>
+                        </div>
+                    </div>
+
+                    <!-- Add more schools here -->
+
+                </div>
+
+                <!-- Arrow Button -->
+                <button class="arrow-btn" onclick="toggleSchoolList()">Toggle School List</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Dominic Peck. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Show the default school when the page loads
+            showSchool(0);
+        });
+    
+        function toggleSchoolList() {
+            var schoolList = document.getElementById('schoolList');
+            var educationBox = document.getElementById('educationBox');
+    
+            schoolList.classList.toggle('active');
+            educationBox.classList.toggle('active');
+    
+            if (schoolList.classList.contains('active')) {
+                educationBox.style.height = "100%";
+                // If the school list is active, show the default school
+                showSchool(0);
+            } else {
+                educationBox.style.height = "auto";
+                // If the school list is not active, reset the styles for each school item
+                var schools = document.querySelectorAll('.school-list-item');
+                schools.forEach(function (school) {
+                    school.style.opacity = 0;
+                    school.style.transform = 'translateY(20px)';
+                    school.style.display = 'none'; // hide all schools when closing the list
+                });
+            }
+        }
+    
+        function showSchool(schoolIndex) {
+            var schools = document.querySelectorAll('.school-list-item');
+            schools.forEach(function (school, index) {
+                if (index === schoolIndex) {
+                    school.style.display = 'block';
+                    // Adding a timeout for a delay in the transition
+                    setTimeout(function () {
+                        school.style.opacity = 1;
+                        school.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    school.style.display = 'none';
+                }
+            });
+        }
+    
+        // Additional code to handle initial animation
+        setTimeout(function () {
+            toggleSchoolList();
+            toggleSchoolList(); // Toggle it back to the initial state
+        }, 100);
+    </script>
+    
+
+</body>
+
+</html>
